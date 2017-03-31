@@ -1,3 +1,4 @@
+## Changes in customSystem.html
 ### 1. Add the code to show breadcrumb in customSystem.html
 ```
 <span id="breadcrumbForPages" class="ms-dialogHidden">`
@@ -7,3 +8,5 @@
 Add the code as follows
 ![](https://s12.postimg.org/lzc09du5p/Capture1.png)
 
+### 2. Change the contentRow padding to 0px
+![](https://s15.postimg.org/64baewxx7/Capture2.png)
