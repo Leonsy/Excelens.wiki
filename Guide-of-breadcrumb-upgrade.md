@@ -24,5 +24,13 @@ Add the code as follows
 $(".container-fluid > span:first-child").css("visibility", "visible");
 ```
 
+## 3. For other layout pages (LTLanding02.aspx , LTPage03.aspx)
+#### * Check if the following line of code is exist under the `<div class="container-fluid">`
+```
+<asp:sitemappath runat="server" sitemapproviders="SPSiteMapProvider,SPXmlContentMapProvider" rendercurrentnodeaslink="false" hideinteriorrootnodes="true"></asp:sitemappath>
+
+```
+If it is there, make sure the `rendercurrentnodeaslink` is set to false.
+If it is missing, add the code.
 
 
