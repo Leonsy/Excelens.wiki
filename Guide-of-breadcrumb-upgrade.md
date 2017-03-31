@@ -62,5 +62,65 @@ $(function () {
 
 ```
 
+## 5. Modify the lt_cpCore.js
+Replace the `breadcrumbLoadedSuccess` method in the script
+```
+breadcrumbLoadedSuccess: function (term, listItem) {
+		var nodeTree = LTCore.findNodeTree(term);
+
+		if (nodeTree != null) {
+			var rootItem = $(".navigationTop--nav__items .navigationTop__item > a[href='" + nodeTree.Url + "']")[0];
+			if (rootItem == null) {
+				nodeTree.Url = nodeTree.Url.substring(0, nodeTree.Url.length - 1);
+				var rootItem = $(".navigationTop--nav__items .navigationTop__item > a[href='" + nodeTree.Url + "']")[0];
+			}
+			if (rootItem != null) {
+				$(rootItem).parent().addClass("active");
+			}
+			var breadcrumbs = jQuery(".container-fluid > span");
+			var html = "";
+			html += "<span><a href='" + _spPageContextInfo.siteServerRelativeUrl + "'>" + LTCore.siteTitle + "</a><span> > </span></span>";
+	
+			if(nodeTree.Child == null){
+				html += "<span>" + nodeTree.Name + "</span>";
+			}
+			
+			else if (nodeTree.Child != null) {
+			
+				html += "<span><a href='" + nodeTree.Url + "'>" + nodeTree.Name + "</a></span>";
+			
+				if(nodeTree.Child.Child == null && (typeof (_spFriendlyUrlPageContextInfo) != "undefined") && (nodeTree.Id == _spFriendlyUrlPageContextInfo.termId || listItem == null)){
+				html += "<span> > </span><span>"+ nodeTree.Child.Name+"</span>";
+				}
+				else{
+				html += "<span> > </span><span><a href='" + nodeTree.Child.Url + "'>" + nodeTree.Child.Name + "</a></span>";
+				}
+			}
+			if (nodeTree.Child != null && nodeTree.Child.Child != null) {
+				if(nodeTree.Child.Child.Child == null && (typeof (_spFriendlyUrlPageContextInfo) != "undefined") && (nodeTree.Id == _spFriendlyUrlPageContextInfo.termId || listItem == null)){
+				html += "<span> > </span><span>"+ nodeTree.Child.Child.Name+"</span>";
+				}
+				else{
+				html += "<span> > </span><span><a href='" + nodeTree.Child.Child.Url + "'>" + nodeTree.Child.Child.Name + "</a></span>";
+
+				}
+			}
+
+			if (typeof (isSimpleLinkHeader) == "undefined") {
+				if (typeof (_spFriendlyUrlPageContextInfo) == "undefined") {
+					// page (no friendly name)
+					html += "<span> > </span><span>" + listItem.get_item("Title") + "</span>";
+				} else if (nodeTree.Id != _spFriendlyUrlPageContextInfo.termId && listItem != null) {
+					// page (friendly name)
+					html += "<span> > </span><span>" + listItem.get_item("Title") + "</span>";
+				}
+			}
+
+			breadcrumbs.html(html);
+			$(".container-fluid > span:first-child").css("visibility", "visible");
+
+		}
+	},
+```
 
 
