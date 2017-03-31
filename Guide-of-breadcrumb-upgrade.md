@@ -38,8 +38,7 @@ Append the following method at the end of Processes.js
 ```
 $(function () {
 	if($('#breadcrumbForPages').length > 0){
-		
-		
+				
 		$("#breadcrumbForPages > span:nth-child(1) > span:last").replaceWith(function() {
    			 var text = $.trim($(this).text());
    			 
@@ -50,16 +49,12 @@ $(function () {
 		$("#currentPageA").css('font-size',"16px");
 		$("#currentPageA").css('color',"#438FBE");
 		$("#currentPageA").css('margin',"margin");
-
 		
 		$("#breadcrumbForPages > span:first-child").append("<span> > </span> <span id='currentPageSpan'>Process Recipes</span>");
 		$("#currentPageSpan").css('font-family',"'open_sansregular', sans-serif");
 		$("#currentPageSpan").css('font-size',"16px");
 		$("#currentPageSpan").css('margin',"margin");
-		
-
-
-		
+				
 		}
 		
 		
