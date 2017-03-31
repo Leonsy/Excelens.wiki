@@ -123,4 +123,9 @@ breadcrumbLoadedSuccess: function (term, listItem) {
 	},
 ```
 
-
+## 6. Code for insert element in breadcrumb
+Please put the following code in a script that will run when the page for showing items in a process recipes is loaded.
+```
+var linkToProcessesPage = _spPageContextInfo.webServerRelativeUrl + '/Processes.aspx';
+$("<span><a href='"+linkToProcessesPage +"'>Process Recipes</a></span><span> > </span> ").insertBefore($("#breadcrumbForPages > span:nth-child(1) > span:last"));
+```
