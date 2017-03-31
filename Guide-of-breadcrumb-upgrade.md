@@ -12,6 +12,9 @@ Add the code as follows
 ![](https://s15.postimg.org/64baewxx7/Capture2.png)
 
 ## Changes in LTTeamHomePageLayout.aspx
-Add or replace the following code under  <div class="container-fluid">
+Add or replace the following code under  `<div class="container-fluid">`
+```
+<asp:sitemappath runat="server" sitemapproviders="SPSiteMapProvider,SPXmlContentMapProvider" rendercurrentnodeaslink="false" hideinteriorrootnodes="true"></asp:sitemappath>
+```
 
 
