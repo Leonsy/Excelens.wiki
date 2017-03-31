@@ -11,6 +11,7 @@ Add the code as follows
 ### 2. Change the contentRow padding to 0px
 ![](https://s15.postimg.org/64baewxx7/Capture2.png)
 
+
 ## Changes in LTTeamHomePageLayout.aspx
 ### 1. Add or replace the following code under  `<div class="container-fluid">`
 ```
