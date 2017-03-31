@@ -55,12 +55,9 @@ $(function () {
 		$("#breadcrumbForPages > span:first-child").append("<span> > </span> <span id='currentPageSpan'>Process Recipes</span>");
 		$("#currentPageSpan").css('font-family',"'open_sansregular', sans-serif");
 		$("#currentPageSpan").css('font-size',"16px");
-		//$("#currentPageSpan").css('color',"#438FBE");
 		$("#currentPageSpan").css('margin',"margin");
 		
-		//For testing
-		//var linkToProcessesPage = _spPageContextInfo.webServerRelativeUrl + '/Processes.aspx';
-		//$("<span><a href='"+linkToProcessesPage +"'>Process Recipes</a></span><span> > </span> ").insertBefore($("#breadcrumbForPages > span:nth-child(1) > span:last"));
+
 
 		
 		}
